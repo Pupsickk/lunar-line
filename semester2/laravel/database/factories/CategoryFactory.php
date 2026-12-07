@@ -1,3 +1,20 @@
 <?php
+
 namespace Database\Factories;
-class CategoryFactory extends \Illuminate\Database\Eloquent\Factories\Factory { protected $model=\App\Models\Category::class; public function definition():array {return ['name'=>fake()->words(2,true),'slug'=>fake()->unique()->uuid(),'description'=>fake()->sentence()];} }
+
+use App\Models\Category;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class CategoryFactory extends Factory
+{
+    protected $model = Category::class;
+
+    public function definition(): array
+    {
+        return [
+            'name' => fake()->words(2, true),
+            'slug' => fake()->unique()->uuid(),
+            'description' => fake()->sentence(),
+        ];
+    }
+}

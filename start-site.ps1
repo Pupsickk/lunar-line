@@ -6,7 +6,7 @@ if ($Port -lt 1024 -or $Port -gt 65535) { throw 'Choose a port from 1024 to 6553
 # Use PHP and Composer from PATH, or the existing local tools beside web-lab3.
 $phpCommand = Get-Command php -ErrorAction SilentlyContinue
 if (-not $phpCommand) {
-    $phpCandidates = @('C:\xampp\php\php.exe', (Join-Path $env:USERPROFILE 'Desktop\web-lab3\.local-tools\php\php.exe'))
+    $phpCandidates = @('C:\xampp\php\php.exe', (Join-Path $env:USERPROFILE 'Desktop\Учёба\Web\web-lab3\.local-tools\php\php.exe'), (Join-Path $env:USERPROFILE 'Desktop\Учёба\Web\web-lab3\.local-tools\php\php.exe'), (Join-Path $env:USERPROFILE 'Desktop\web-lab3\.local-tools\php\php.exe'))
     $phpPath = $phpCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
     if (-not $phpPath) { throw 'Install PHP 8.2+ or add PHP to PATH.' }
     $env:PATH = (Split-Path $phpPath) + ';' + $env:PATH
@@ -24,7 +24,7 @@ try {
         if ($composerCommand) {
             & composer install --no-interaction --prefer-dist --no-progress
         } else {
-            $composerPhar = Join-Path $env:USERPROFILE 'Desktop\web-lab3\.local-tools\bin\composer.phar'
+            $composerPhar = @((Join-Path $env:USERPROFILE 'Desktop\Учёба\Web\web-lab3\.local-tools\bin\composer.phar'), (Join-Path $env:USERPROFILE 'Desktop\web-lab3\.local-tools\bin\composer.phar')) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
             if (-not (Test-Path -LiteralPath $composerPhar)) { throw 'Install Composer or add it to PATH.' }
             & php $composerPhar install --no-interaction --prefer-dist --no-progress
         }
